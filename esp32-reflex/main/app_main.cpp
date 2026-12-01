@@ -19,7 +19,8 @@
 #include "shared_state.h"
 #include "protocol.h"
 
-#include "driver/usb_serial_jtag.h"
+#include "reflex_link.h"
+
 #include <cstring>
 
 static const char* TAG = "reflex";
@@ -37,7 +38,7 @@ std::atomic<uint32_t> g_cmd_seq_last{0};
 // Set to 0 once closed-loop control is validated.
 // When enabled, control_task and safety_task are NOT started.
 // ============================================================
-#define BRINGUP_OPEN_LOOP_TEST 1
+#define BRINGUP_OPEN_LOOP_TEST 0
 
 #if BRINGUP_OPEN_LOOP_TEST
 
@@ -63,7 +64,7 @@ static void emit_bringup_diag(BringupPhase phase, MotorSide side, bool forward, 
         static_cast<uint8_t>(TelId::BRINGUP_DIAG), next_seq(), static_cast<uint64_t>(esp_timer_get_time()),
         reinterpret_cast<const uint8_t*>(&p), sizeof(p), wire_buf, sizeof(wire_buf));
     if (wire_len == 0) return;
-    usb_serial_jtag_write_bytes(reinterpret_cast<const char*>(wire_buf), wire_len, 0);
+    reflex_link_write(wire_buf, wire_len);
 }
 
 static void open_loop_test_task(void* arg)
@@ -122,7 +123,7 @@ static void open_loop_test_task(void* arg)
 
 extern "C" void app_main()
 {
-    // Silence ALL ESP_LOG immediately — USB Serial/JTAG is used exclusively
+    // Silence ALL ESP_LOG immediately — the Pi link (USB or UART) is used exclusively
     // for binary protocol.  Any text output corrupts COBS framing.
     esp_log_level_set("*", ESP_LOG_NONE);
 
@@ -146,11 +147,8 @@ extern "C" void app_main()
         ESP_LOGW(TAG, "Range sensor init failed — continuing without range");
     }
 
-    // Install USB Serial/JTAG driver before starting tasks that use it.
-    usb_serial_jtag_driver_config_t usb_cfg = {};
-    usb_cfg.rx_buffer_size = 512;
-    usb_cfg.tx_buffer_size = 512;
-    ESP_ERROR_CHECK(usb_serial_jtag_driver_install(&usb_cfg));
+    // Bring up the Pi link (USB or UART, Kconfig) before starting tasks that use it.
+    reflex_link_init();
 
     // ---- Phase 2: APP core tasks (USB protocol + telemetry + range) ----
     xTaskCreatePinnedToCore(usb_rx_task, "usb_rx", 4096, nullptr, 5, nullptr, 1);   // APP core, normal priority

@@ -1,4 +1,5 @@
 #include "telemetry.h"
+#include "reflex_link.h"
 #include "protocol.h"
 #include "shared_state.h"
 
@@ -6,8 +7,6 @@
 #include "freertos/task.h"
 #include "esp_log.h"
 #include "esp_timer.h"
-
-#include "driver/usb_serial_jtag.h"
 
 #include <cstring>
 
@@ -100,10 +99,7 @@ void telemetry_task(void* arg)
 
         if (wire_len == 0) continue;
 
-        // Best-effort send: write with zero timeout — drop if TX buffer is full
-        int written = usb_serial_jtag_write_bytes(reinterpret_cast<const char*>(wire_buf), wire_len, 0);
-        if (written < static_cast<int>(wire_len)) {
-            // Backpressured or disconnected — silently drop
-        }
+        // Best-effort send: dropped if the link is backed up or disconnected
+        (void)reflex_link_write(wire_buf, wire_len);
     }
 }

@@ -1,4 +1,5 @@
 #include "usb_rx.h"
+#include "reflex_link.h"
 #include "protocol.h"
 #include "config.h"
 #include "shared_state.h"
@@ -7,8 +8,6 @@
 #include "freertos/task.h"
 #include "esp_log.h"
 #include "esp_timer.h"
-
-#include "driver/usb_serial_jtag.h"
 
 #include <cstring>
 
@@ -24,8 +23,8 @@ void usb_rx_task(void* arg)
 {
     ESP_LOGI(TAG, "usb_rx_task started");
 
-    // NOTE: USB Serial/JTAG driver is installed in app_main before tasks start.
-    // Both usb_rx_task and telemetry_task share the driver.
+    // NOTE: the link (reflex_link.h: USB or UART) is brought up in app_main before tasks
+    // start. Both usb_rx_task and telemetry_task write to it.
 
     uint8_t frame_buf[MAX_FRAME];
     size_t  frame_pos = 0;
@@ -36,7 +35,7 @@ void usb_rx_task(void* arg)
     while (true) {
         // Read available bytes (block up to 50ms if nothing available)
         uint8_t rx_byte;
-        int     n = usb_serial_jtag_read_bytes(&rx_byte, 1, pdMS_TO_TICKS(50));
+        int     n = reflex_link_read(&rx_byte, 1, 50);
         if (n <= 0) continue;
 
         if (rx_byte == 0x00) {
@@ -80,7 +79,7 @@ static void handle_common_cmd(const ParsedPacket& pkt)
                 packet_build_v2(static_cast<uint8_t>(CommonTelId::PROTOCOL_VERSION_ACK), next_seq(), now_us,
                                 reinterpret_cast<const uint8_t*>(&ack), sizeof(ack), tx_buf, sizeof(tx_buf));
             if (len > 0) {
-                usb_serial_jtag_write_bytes(reinterpret_cast<const char*>(tx_buf), len, 0);
+                reflex_link_write(tx_buf, len);
             }
             ESP_LOGI(TAG, "protocol version set to 2");
         } else if (pkt.data_len >= 1 && pkt.data[0] == 1) {
@@ -90,7 +89,7 @@ static void handle_common_cmd(const ParsedPacket& pkt)
                 packet_build(static_cast<uint8_t>(CommonTelId::PROTOCOL_VERSION_ACK), static_cast<uint8_t>(next_seq()),
                              reinterpret_cast<const uint8_t*>(&ack), sizeof(ack), tx_buf, sizeof(tx_buf));
             if (len > 0) {
-                usb_serial_jtag_write_bytes(reinterpret_cast<const char*>(tx_buf), len, 0);
+                reflex_link_write(tx_buf, len);
             }
             ESP_LOGI(TAG, "protocol version set to 1");
         }
@@ -110,7 +109,7 @@ static void handle_common_cmd(const ParsedPacket& pkt)
                 packet_build_v2(static_cast<uint8_t>(CommonTelId::TIME_SYNC_RESP), next_seq(), now_us,
                                 reinterpret_cast<const uint8_t*>(&resp), sizeof(resp), tx_buf, sizeof(tx_buf));
             if (len > 0) {
-                usb_serial_jtag_write_bytes(reinterpret_cast<const char*>(tx_buf), len, 0);
+                reflex_link_write(tx_buf, len);
             }
         }
         break;

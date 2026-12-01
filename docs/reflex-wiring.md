@@ -169,6 +169,19 @@ sees cell voltage; battery telemetry comes from the HAT's INA219 on the Pi's
 
 ### Power Distribution (v2, register A3)
 
+> ⚠ **v2 silkscreen error: J9's printed `5V GND TX> RX<` is in reverse order.** Ignore it.
+> Pin 1 (+5V) is the pin the **arrow** points to (square pad, the end nearest U2). From the
+> arrow: **1 +5V, 2 GND, 3 TX (GPIO43), 4 RX (GPIO44)**. Wiring by the printed text puts 5 V
+> on GPIO44 and can destroy the ESP32. Found by continuity check, 2026-11-30; the board
+> file and the gerbers agree.
+>
+> USB VBUS and the module's 5V pad share one net (Waveshare schematic), so **never connect
+> USB and J9 power at the same time**.
+>
+> Pins 3 and 4 carry data only in the J9 build (`just build-reflex-uart`, 115200 baud, 3.3 V
+> signals; not tested on hardware yet). The default build uses USB. Flash either build over
+> USB-C with J9 fully unplugged.
+
 ```
    Pi UPS HAT 5 V ──→ J9 pin 1 (+5V), pin 2 GND (JST-VH)
                         │

@@ -356,6 +356,58 @@ PCB_PLACE: dict[str, tuple] = {
 }
 
 
+SONAR_PINS = {"1": "5V", "2": "TRIG", "3": "ECHO", "4": "GND"}
+HOST_PINS = {
+    "1": "5V",
+    "2": "GND",
+    "3": "TX>",
+    "4": "RX<",
+}  # named from the MCU; > = out
+
+
+def pin_labels(b, _net, fps) -> None:
+    """Silk name beside each sonar and host-power pin, positioned from the pad itself.
+
+    v2 printed J9's order as one string, which came out reversed against the rotated
+    connector (5V beside RX), and J6 had no pin names. Anchor per pad, never per connector."""
+    import pcbnew as pn
+
+    def text(s, x, y, justify):
+        t = pn.PCB_TEXT(b)
+        t.SetText(s)
+        t.SetLayer(pn.F_SilkS)
+        t.SetTextSize(pn.VECTOR2I(pn.FromMM(0.8), pn.FromMM(0.8)))
+        t.SetTextThickness(pn.FromMM(0.12))
+        t.SetTextAngleDegrees(90)
+        t.SetHorizJustify(justify)
+        t.SetPosition(pn.VECTOR2I(x, y))
+        b.Add(t)
+
+    # Sonars: text runs away from the board edge, starting just outside the header outline.
+    # At 90 deg text reads upward (-Y): right-justify to grow down, left to grow up.
+    for ref, inward, just in (
+        ("J19", 1, pn.GR_TEXT_H_ALIGN_RIGHT),
+        ("J20", -1, pn.GR_TEXT_H_ALIGN_LEFT),
+    ):
+        for pad in fps[ref].Pads():
+            pos = pad.GetPosition()
+            text(
+                SONAR_PINS[pad.GetNumber()],
+                pos.x,
+                pos.y + inward * pn.FromMM(1.75),
+                just,
+            )
+    # Host: centred on each pin, between the housing outline (x 8.97) and R31 (x 10.51).
+    for pad in fps["J10"].Pads():
+        pos = pad.GetPosition()
+        text(
+            HOST_PINS[pad.GetNumber()],
+            pos.x + pn.FromMM(5.75),
+            pos.y,
+            pn.GR_TEXT_H_ALIGN_CENTER,
+        )
+
+
 def board() -> Board:
     return Board(
         name=NAME,
@@ -383,9 +435,11 @@ def board() -> Board:
         # clearance (0.8 left 5 nets unrouted, 2026-11-22). IPC, 1 oz outer: 1.44 A at 10 C,
         # 1.95 A at 20 C. OUT nets see <= ITRIP 1.0 A; +5V sees both at ITRIP only in surges.
         class_width={"Motor": 0.5},
+        predraw=pin_labels,
         label_at={
-            "J19": (56.0, 6.6, 0),
-            "J20": (44.0, 46.6, 0),
+            "J10": (11.6, 20.2, 90),
+            "J19": (56.0, 8.8, 0),  # clear of pin_labels
+            "J20": (44.0, 43.8, 0),
             "J14": (28.8, 47.0, 0),
         },
     )

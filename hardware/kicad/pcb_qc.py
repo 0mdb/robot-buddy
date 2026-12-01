@@ -303,6 +303,8 @@ FW_NET = {
     "PIN_RANGE_ECHO": "/ECHO_DIV",
     "PIN_ESTOP_N": "/ESTOP",
     "PIN_ESTOP_LOOP": "/ESTOP_LOOP",  # E3 cable detect
+    "PIN_LINK_TX": "/UART_TX",  # J9 pin 3
+    "PIN_LINK_RX": "/UART_RX",  # J9 pin 4
 }
 fw = dict(re.findall(r"(PIN_\w+)\s*=\s*GPIO_NUM_(\d+)", PIN_MAP.read_text()))
 gpio_net = {}

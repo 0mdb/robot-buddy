@@ -1,10 +1,9 @@
 # Target: ESP32-S3
 CONFIG_IDF_TARGET="esp32s3"
 
-# Console over native USB CDC — TinyUSB composite device with proper cdc_acm
-# Linux driver.  Secondary console disabled to prevent text leaking into the
-# USB Serial/JTAG binary protocol stream.
-CONFIG_ESP_CONSOLE_USB_CDC=y
+# No console: USB-Serial-JTAG carries the binary protocol (app_main.cpp). A USB CDC
+# console takes the USB PHY from it after a reset, and the port disappears.
+CONFIG_ESP_CONSOLE_NONE=y
 CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
 CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y
 

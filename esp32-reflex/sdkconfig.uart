@@ -1,0 +1,4 @@
+# Overlay for the J9 UART build (just build-reflex-uart / flash-reflex-uart).
+# Applied on top of sdkconfig.defaults into its own build dir + sdkconfig.
+CONFIG_REFLEX_TRANSPORT_UART=y
+CONFIG_REFLEX_UART_BAUD=115200

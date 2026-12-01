@@ -256,6 +256,24 @@ flash-reflex: build-reflex
         bash -lc 'source "{{ESP_IDF_EXPORT}}" >"{{ESP_IDF_EXPORT_LOG}}" 2>&1 && cd "{{project}}/esp32-reflex" && idf.py flash'; \
     fi
 
+_REFLEX_UART_IDF := "idf.py -B build-uart -D SDKCONFIG=build-uart/sdkconfig -D SDKCONFIG_DEFAULTS=\"sdkconfig.defaults;sdkconfig.uart\""
+
+# Build reflex firmware for the J9 UART link (build-uart/)
+build-reflex-uart:
+    @if command -v idf.py >/dev/null 2>&1; then \
+        cd {{project}}/esp32-reflex && {{_REFLEX_UART_IDF}} build; \
+    else \
+        bash -lc 'source "{{ESP_IDF_EXPORT}}" >"{{ESP_IDF_EXPORT_LOG}}" 2>&1 && cd "{{project}}/esp32-reflex" && {{_REFLEX_UART_IDF}} build'; \
+    fi
+
+# Flash the J9 UART reflex firmware over USB-C, with J9 fully unplugged (manual only)
+flash-reflex-uart: build-reflex-uart
+    @if command -v idf.py >/dev/null 2>&1; then \
+        cd {{project}}/esp32-reflex && {{_REFLEX_UART_IDF}} flash; \
+    else \
+        bash -lc 'source "{{ESP_IDF_EXPORT}}" >"{{ESP_IDF_EXPORT_LOG}}" 2>&1 && cd "{{project}}/esp32-reflex" && {{_REFLEX_UART_IDF}} flash'; \
+    fi
+
 # Flash face firmware
 flash-face: build-face
     @if command -v idf.py >/dev/null 2>&1; then \

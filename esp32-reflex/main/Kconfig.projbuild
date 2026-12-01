@@ -1,0 +1,26 @@
+menu "Robot Buddy reflex"
+
+    choice REFLEX_TRANSPORT
+        prompt "Pi link transport"
+        default REFLEX_TRANSPORT_USB
+        help
+            How the reflex MCU talks to the Pi. Both carry the same COBS protocol.
+
+        config REFLEX_TRANSPORT_USB
+            bool "USB-Serial-JTAG on the module's USB-C"
+        config REFLEX_TRANSPORT_UART
+            bool "UART0 on J9"
+            help
+                J9 pin 3 = GPIO43 TX, pin 4 = GPIO44 RX. The USB-C port is then only
+                for flashing. Never connect it while J9 is powered (shared 5 V net).
+    endchoice
+
+    config REFLEX_UART_BAUD
+        int "UART link baud rate"
+        depends on REFLEX_TRANSPORT_UART
+        default 115200
+        help
+            Must match the supervisor. Keep 115200 unless reset detection is reworked:
+            the ROM boot banner is only readable at that rate.
+
+endmenu

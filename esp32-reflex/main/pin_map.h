@@ -57,5 +57,9 @@ constexpr gpio_num_t PIN_ESTOP_N = GPIO_NUM_13; // active-low, external pull-DOW
 // HIGH = cable present; LOW = cable missing (R18 pull-down).
 constexpr gpio_num_t PIN_ESTOP_LOOP = GPIO_NUM_6;
 
+// ---- Pi link on J9 (UART0), used when CONFIG_REFLEX_TRANSPORT_UART ----
+constexpr gpio_num_t PIN_LINK_TX = GPIO_NUM_43; // J9 pin 3 -> host RX
+constexpr gpio_num_t PIN_LINK_RX = GPIO_NUM_44; // J9 pin 4 <- host TX
+
 // Battery voltage sense is Pi-side (Waveshare UPS HAT (B) INA219 over I²C), see
 // docs/power.md. GPIO1 (U1 pad 4) is free.

@@ -3316,7 +3316,7 @@
 			)
 		)
 		(property "Value" "SONAR REAR"
-			(at 2.9 4 0)
+			(at 5.7 4 0)
 			(layer "F.SilkS")
 			(uuid "f4bc3d68-4416-4b00-ba13-cc4561ee806c")
 			(effects
@@ -9383,7 +9383,7 @@
 			)
 		)
 		(property "Value" "HOST 5V UART"
-			(at 5.94 6 90)
+			(at 1.8 7.6 90)
 			(layer "F.SilkS")
 			(uuid "fa079ab3-7916-4f11-9011-e7edf1481fae")
 			(effects
@@ -16931,7 +16931,7 @@
 			)
 		)
 		(property "Value" "SONAR FRONT"
-			(at -3.6 6 0)
+			(at -5.8 6 0)
 			(layer "F.SilkS")
 			(uuid "007bb053-5f4b-4eac-be8c-cfc939df2eda")
 			(effects
@@ -20321,6 +20321,146 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "e22a05bb-46f1-4b11-a2c3-b507904b4029")
+	)
+	(gr_text "5V"
+		(at 40 47.75 90)
+		(layer "F.SilkS")
+		(uuid "50149343-9d24-4e22-a8c3-eb9798784c36")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify left)
+		)
+	)
+	(gr_text "TRIG"
+		(at 42.54 47.75 90)
+		(layer "F.SilkS")
+		(uuid "b683a96f-965e-464b-b9c0-760bc39bdb4b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify left)
+		)
+	)
+	(gr_text "ECHO"
+		(at 45.08 47.75 90)
+		(layer "F.SilkS")
+		(uuid "1222d70c-22f3-48ea-a9b2-769a64d5477b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify left)
+		)
+	)
+	(gr_text "GND"
+		(at 47.62 47.75 90)
+		(layer "F.SilkS")
+		(uuid "f500496b-f9a9-401f-baa9-9e985f2b2008")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify left)
+		)
+	)
+	(gr_text "RX<"
+		(at 9.75 10.12 90)
+		(layer "F.SilkS")
+		(uuid "38963465-2af4-4dd9-9722-144cc0306e89")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "TX>"
+		(at 9.75 14.08 90)
+		(layer "F.SilkS")
+		(uuid "a82b672e-8e4d-42d0-a0a1-69464341afef")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 9.75 18.04 90)
+		(layer "F.SilkS")
+		(uuid "23afc97b-3d87-47ff-967c-99e4ce841079")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "5V"
+		(at 9.75 22 90)
+		(layer "F.SilkS")
+		(uuid "7bfe2e8e-05ed-42b3-b03b-a7b70e298320")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "5V"
+		(at 50 4.75 90)
+		(layer "F.SilkS")
+		(uuid "249281d9-c32d-41a3-af12-03999db994cc")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify right)
+		)
+	)
+	(gr_text "TRIG"
+		(at 52.54 4.75 90)
+		(layer "F.SilkS")
+		(uuid "e2d2e630-e422-40a3-92c6-1cc6fcef2dcc")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify right)
+		)
+	)
+	(gr_text "ECHO"
+		(at 55.08 4.75 90)
+		(layer "F.SilkS")
+		(uuid "6a582913-d6f2-42ae-87e7-594942cc2b2a")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify right)
+		)
+	)
+	(gr_text "GND"
+		(at 57.62 4.75 90)
+		(layer "F.SilkS")
+		(uuid "fcbaa4bc-6da3-478a-be3d-99c053caf761")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify right)
+		)
 	)
 	(gr_text "SWD"
 		(locked yes)
